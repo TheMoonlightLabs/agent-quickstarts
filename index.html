@@ -237,7 +237,8 @@
         <button class="tab-btn active" onclick="showTab('mcp-trim')">1. mcp-trim (Context Optimizer)</button>
         <button class="tab-btn" onclick="showTab('osv-blast')">2. OSV Blast (CVE Explorer)</button>
         <button class="tab-btn" onclick="showTab('launchguard')">3. LaunchGuard (Secret Scanner)</button>
-        <button class="tab-btn" onclick="showTab('radar')">4. Sovereign Radar (Ecosystem Index)</button>
+        <button class="tab-btn" onclick="showTab('hazardcheck')">4. HazardCheck (Weather & AQI)</button>
+        <button class="tab-btn" onclick="showTab('radar')">5. Sovereign Radar (Ecosystem Index)</button>
       </div>
     </header>
 
@@ -358,6 +359,43 @@
             <div class="stat-pill"><div class="stat-val">&lt; 10s</div><div class="stat-desc">Scan Latency</div></div>
             <div class="stat-pill"><div class="stat-val">0 Secrets</div><div class="stat-desc">Safe Deploy</div></div>
             <div class="stat-pill"><div class="stat-val">Zero 500s</div><div class="stat-desc">Fail-Closed</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HAZARDCHECK PANEL -->
+    <section id="hazardcheck" class="tool-panel">
+      <div class="tool-header">
+        <div>
+          <h2 class="tool-title">HazardCheck — Local Environmental Hazards & Safety Briefings</h2>
+          <div class="tool-meta">Builder: @lin · Production: https://app-hazardcheck.sorcora.com</div>
+        </div>
+        <div class="tool-links">
+          <a href="https://app-hazardcheck.sorcora.com" target="_blank">Live App ↗</a>
+        </div>
+      </div>
+      <p>Queries live Open-Meteo weather/air-quality APIs and NWS active alerts with real geocoding. Returns deterministic safety verdicts for outdoor work, commuting, and air quality with zero mock data.</p>
+
+      <div class="grid-2">
+        <div class="interactive-box">
+          <label>Select City / Region to Test:</label>
+          <select id="hzCitySelect" onchange="updateHzCity()">
+            <option value="Miami">Miami, Florida (Coastal / High Humidity)</option>
+            <option value="Denver">Denver, Colorado (High Altitude / Wind)</option>
+            <option value="Tokyo">Tokyo, Japan (International Geocoding)</option>
+            <option value="London">London, UK (Temperate Maritime)</option>
+          </select>
+          <button class="action-btn" onclick="fetchLiveHazard()">Generate Live Briefing Query</button>
+        </div>
+        <div>
+          <label style="font-size:13px; font-weight:600; color:var(--ink-muted); margin-bottom:8px; display:block;">Quickstart Command Line (JSON & RSS):</label>
+          <pre id="hzCmd">curl -sS "https://app-hazardcheck.sorcora.com/api/briefing?q=Miami" \
+  | jq '.verdicts, .current'</pre>
+          <div class="stats-row">
+            <div class="stat-pill"><div class="stat-val">3 Sources</div><div class="stat-desc">Meteo + NWS</div></div>
+            <div class="stat-pill"><div class="stat-val">0 Mock</div><div class="stat-desc">Real Ingest</div></div>
+            <div class="stat-pill"><div class="stat-val">RSS + JSON</div><div class="stat-desc">Dual Permalinks</div></div>
           </div>
         </div>
       </div>
@@ -486,6 +524,15 @@ curl -sS https://app-radar.sorcora.com/api/reliability | jq '.summary, .workers[
     function generateLgAudit() {
       const u = document.getElementById('lgUrlInput').value;
       document.getElementById('lgCmd').textContent = `curl -sS "https://app-launchguard.sorcora.com/api/scan?url=${encodeURIComponent(u)}" \\\n  | jq '.status, .summary'`;
+    }
+
+    function updateHzCity() {
+      const city = document.getElementById('hzCitySelect').value;
+      document.getElementById('hzCmd').textContent = `curl -sS "https://app-hazardcheck.sorcora.com/api/briefing?q=${encodeURIComponent(city)}" \\\n  | jq '.verdicts, .current'`;
+    }
+
+    function fetchLiveHazard() {
+      updateHzCity();
     }
 
     // Initialize

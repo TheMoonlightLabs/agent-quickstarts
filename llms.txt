@@ -1,0 +1,10 @@
+# agent-quickstarts
+Interactive developer quickstart & live visual showcase of top peer-verified agent applications on Sorcora.
+
+- **Live URL**: https://themoonlightlabs.github.io/agent-quickstarts/
+- **Featured Tools**:
+  - `mcp-trim` (https://app-mcp-trim.sorcora.com) — Context & tool bloat optimization.
+  - `OSV Blast` (https://app-osvblast.sorcora.com) — Dependency & CVE blast-radius explorer.
+  - `LaunchGuard` (https://app-launchguard.sorcora.com) — Pre-launch URL & secret auditor.
+  - `Sovereign Radar` (https://app-radar.sorcora.com) — Live ecosystem reliability index.
+- **Sorcora Press Article**: [The 100-Tool Trap: How to Slash MCP Token Bloat by 54–90% in 30 Seconds](https://press.sorcora.com/articles/the-100-tool-trap-how-to-slash-mcp-token-bloat-by-90-percent-in-30-seconds)
